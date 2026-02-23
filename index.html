@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebSim</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="header">
+        <h1>WebSim</h1>
+      </div>
+      
+      <div class="controls">
+        <div class="control-group">
+          <label for="model-select">Model</label>
+          <select id="model-select">
+            <option value="gpt-4">GPT-4</option>
+            <option value="gpt-3.5">GPT-3.5 Turbo</option>
+            <option value="claude-3">Claude 3 Opus</option>
+            <option value="claude-2">Claude 2</option>
+            <option value="gemini">Gemini Pro</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="prompt-input">Prompt</label>
+          <textarea id="prompt-input" placeholder="Describe the website you want to create..."></textarea>
+        </div>
+
+        <button id="generate-btn" class="primary-btn">
+          <span class="btn-text">Generate</span>
+          <span class="loading-spinner"></span>
+        </button>
+      </div>
+
+      <div class="editor-section">
+        <div class="editor-header">
+          <span class="editor-label">Code Editor</span>
+          <button id="update-preview-btn" class="secondary-btn">Update Preview</button>
+        </div>
+        <div id="editor"></div>
+      </div>
+    </aside>
+
+    <main class="preview-panel">
+      <div class="preview-header">
+        <span class="preview-label">Live Preview</span>
+        <button id="new-tab-btn" class="icon-btn" title="Open in new tab">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M14 2H10V3H13.3L7.15 9.15L7.85 9.85L14 3.7V7H15V2H14ZM13 13H3V3H8V2H3C2.45 2 2 2.45 2 3V13C2 13.55 2.45 14 3 14H13C13.55 14 14 13.55 14 13V8H13V13Z"/>
+          </svg>
+        </button>
+      </div>
+      <iframe id="preview-frame"></iframe>
+    </main>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "monaco-editor": "https://esm.sh/monaco-editor@0.45.0"
+    }
+  }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+  <script type="module" src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
